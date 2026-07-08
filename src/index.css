@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #F7F8F7;
+    --ink: #14171A;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F7F8F7;
+    color: #14171A;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .field-input {
+    @apply w-full text-sm border border-[#E5E7EB] rounded-md px-3 py-2 bg-white focus:outline-none focus:border-ink;
+    box-shadow: none;
+  }
+  .field-input:focus {
+    box-shadow: 0 0 0 3px rgba(20, 23, 26, 0.06);
+  }
+
+  .gauge-track {
+    position: relative;
+    height: 8px;
+    background: #EFF1EF;
+    border-radius: 6px;
+    overflow: visible;
+  }
+
+  .gauge-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  .gauge-tick {
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 14px;
+    background: #14171A;
+    opacity: 0.4;
+    border-radius: 1px;
+  }
+
+  .big-gauge-track {
+    position: relative;
+    height: 10px;
+    background: #EFF1EF;
+    border-radius: 8px;
+    overflow: visible;
+  }
+
+  .big-gauge-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.4s ease;
+  }
+
+  .big-gauge-tick {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 18px;
+    background: #14171A;
+    opacity: 0.35;
+    border-radius: 1px;
+  }
+
+  .tab-active {
+    color: #14171A;
+    border-bottom: 2px solid #14171A;
+    font-weight: 600;
+  }
+
+  .dayof-dark {
+    background: #0F1729;
+    color: #EAF0F5;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 440px;
+  }
+
+  .dayof-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3FCB7C;
+    box-shadow: 0 0 0 3px rgba(63, 203, 124, 0.2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(63, 203, 124, 0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(63, 203, 124, 0.1); }
+  }
+}
