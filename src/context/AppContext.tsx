@@ -22,10 +22,10 @@ interface AppContextValue {
   deviceId: string;
 
   // Navigation
-  view: 'dashboard' | 'event' | 'settings';
+  view: 'dashboard' | 'event' | 'settings' | 'allDinners';
   currentEventId: string | null;
   currentTab: TabKey;
-  setView: (v: 'dashboard' | 'event' | 'settings') => void;
+  setView: (v: 'dashboard' | 'event' | 'settings' | 'allDinners') => void;
   openEvent: (id: string) => void;
   setTab: (t: TabKey) => void;
 
@@ -91,7 +91,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const deviceId = useRef(getDeviceId()).current;
 
   // Navigation state
-  const [view, setViewState] = useState<'dashboard' | 'event' | 'settings'>('dashboard');
+  const [view, setViewState] = useState<'dashboard' | 'event' | 'settings' | 'allDinners'>('dashboard');
   const [currentEventId, setCurrentEventId] = useState<string | null>(null);
   const [currentTab, setCurrentTab] = useState<TabKey>('attendees');
   const [modal, setModal] = useState<ModalState>({ type: 'none' });
@@ -100,6 +100,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   eventsRef.current = events;
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  // Dedupes concurrent seed calls (e.g. React StrictMode's double effect
+  // invocation in dev) so "seed if empty" can't race and double-insert.
+  const seedingRef = useRef<Promise<void> | null>(null);
 
   // ── Load ───────────────────────────────────────────────────────
   const load = useCallback(async () => {
@@ -109,7 +112,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (isSupabaseConfigured) {
         const result = await loadAllFromSupabase();
         if (result.events.length === 0) {
-          await seedSupabase();
+          if (!seedingRef.current) seedingRef.current = seedSupabase();
+          await seedingRef.current;
           const seeded = await loadAllFromSupabase();
           setEvents(seeded.events);
           setSettings(seeded.settings);
@@ -172,7 +176,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [mutateEvents]);
 
   // ── Navigation ─────────────────────────────────────────────────
-  const setView = useCallback((v: 'dashboard' | 'event' | 'settings') => {
+  const setView = useCallback((v: 'dashboard' | 'event' | 'settings' | 'allDinners') => {
     setViewState(v);
     if (v !== 'event') setCurrentEventId(null);
   }, []);
@@ -199,7 +203,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const approvals = DEFAULT_APPROVALS.map(a => ({ id: makeLocalId(), event_id: id, stage: a.stage, approver: a.approver, status: 'pending' as const, notes: '', sort_order: a.sortOrder, created_at: now }));
       const emails = DEFAULT_EMAILS.map(e => ({ id: makeLocalId(), event_id: id, type: e.type, offset_days: e.offsetDays, status: 'not_started' as const, created_at: now }));
       const venue = { id: makeLocalId(), event_id: id, name: '', address: '', contact: '', phone: '', capacity: '', status: 'not_booked' as const, notes: '', created_at: now };
-      const newEv: FullEvent = { id, name: data.name, type: data.type as FullEvent['type'], date: data.date, location: data.location || null, target_override: data.target_override, confirmed_override: null, created_at: now, attendees: [], tasks, approvals, emails, venue, staff: [] };
+      const newEv: FullEvent = { id, name: data.name, type: data.type as FullEvent['type'], date: data.date, location: data.location || null, target_override: data.target_override, confirmed_override: null, milestones: {} as FullEvent['milestones'], created_at: now, attendees: [], tasks, approvals, emails, venue, staff: [] };
       mutateEvents(evs => [...evs, newEv].sort((a, b) => a.date.localeCompare(b.date)));
     }
   }, [usingLocalStorage, load, mutateEvents]);

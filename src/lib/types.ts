@@ -76,6 +76,9 @@ export interface Staff {
   created_at: string;
 }
 
+export type MilestoneKey = 'date_secured' | 'page_created' | 'venue_secured' | 'page_approved';
+export type Milestones = Record<MilestoneKey, { done: boolean; date: string | null }>;
+
 export interface EventRecord {
   id: string;
   name: string;
@@ -84,6 +87,7 @@ export interface EventRecord {
   location: string | null;
   target_override: number | null;
   confirmed_override: number | null;
+  milestones: Milestones;
   created_at: string;
 }
 
@@ -133,4 +137,4 @@ export type ModalState =
   | { type: 'addStaff'; eventId: string }
   | { type: 'addApproval'; eventId: string };
 
-export type TabKey = 'attendees' | 'tasks' | 'approvals' | 'emails' | 'venue' | 'dayof';
+export type TabKey = 'attendees' | 'tasks' | 'approvals' | 'emails' | 'venue' | 'dayof' | 'acquisition';

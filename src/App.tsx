@@ -1,6 +1,7 @@
 import { AppProvider, useApp } from './context/AppContext';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
+import AllDinnersPage from './components/AllDinnersPage';
 import EventDetail from './components/EventDetail';
 import PressurePointSettings from './components/PressurePointSettings';
 import EventModal from './components/modals/EventModal';
@@ -17,6 +18,7 @@ function AppShell() {
       <Sidebar />
       <main className="flex-1 min-w-0 overflow-y-auto">
         {view === 'dashboard' && <Dashboard />}
+        {view === 'allDinners' && <AllDinnersPage />}
         {view === 'event' && <EventDetail />}
         {view === 'settings' && <PressurePointSettings />}
       </main>

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Settings, Plus } from 'lucide-react';
+import { LayoutDashboard, Table2, Settings, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { computePacing, daysUntilDate, zoneBg, EVENT_TYPE_CONFIG } from '../lib/pacing';
 
@@ -32,6 +32,17 @@ export default function Sidebar() {
         >
           <LayoutDashboard size={15} strokeWidth={2} />
           Dashboard
+        </button>
+        <button
+          onClick={() => setView('allDinners')}
+          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            view === 'allDinners'
+              ? 'bg-ink text-white'
+              : 'text-muted hover:bg-[#F0F2F0] hover:text-ink'
+          }`}
+        >
+          <Table2 size={15} strokeWidth={2} />
+          All Dinners
         </button>
         <button
           onClick={() => setView('settings')}

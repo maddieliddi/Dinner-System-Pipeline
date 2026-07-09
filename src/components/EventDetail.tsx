@@ -4,21 +4,24 @@ import { EVENT_TYPE_CONFIG, daysUntilDate } from '../lib/pacing';
 import { formatDate } from '../lib/utils';
 import AlertsBanner from './AlertsBanner';
 import PacingPanel from './PacingPanel';
+import MilestonesStrip from './MilestonesStrip';
 import AttendeesTab from './tabs/AttendeesTab';
 import TasksTab from './tabs/TasksTab';
 import ApprovalsTab from './tabs/ApprovalsTab';
 import EmailsTab from './tabs/EmailsTab';
 import VenueStaffTab from './tabs/VenueStaffTab';
 import DayOfTab from './tabs/DayOfTab';
+import AcquisitionScheduleTab from './tabs/AcquisitionScheduleTab';
 import type { TabKey } from '../lib/types';
 
 const TABS: { key: TabKey; label: string }[] = [
-  { key: 'attendees', label: 'Attendee roster' },
-  { key: 'tasks',     label: 'Tasks & timing' },
-  { key: 'approvals', label: 'Approvals' },
-  { key: 'emails',    label: 'Email workflow' },
-  { key: 'venue',     label: 'Venue & staff' },
-  { key: 'dayof',     label: 'Day-of view' },
+  { key: 'attendees',    label: 'Attendee roster' },
+  { key: 'acquisition',  label: 'Acquisition schedule' },
+  { key: 'tasks',        label: 'Tasks & timing' },
+  { key: 'approvals',    label: 'Approvals' },
+  { key: 'emails',       label: 'Email workflow' },
+  { key: 'venue',        label: 'Venue & staff' },
+  { key: 'dayof',        label: 'Day-of view' },
 ];
 
 export default function EventDetail() {
@@ -85,6 +88,9 @@ export default function EventDetail() {
       {/* Alerts */}
       <AlertsBanner ev={ev} />
 
+      {/* Milestones */}
+      <MilestonesStrip ev={ev} />
+
       {/* Pacing */}
       <PacingPanel ev={ev} />
 
@@ -106,12 +112,13 @@ export default function EventDetail() {
       </div>
 
       {/* Tab content */}
-      {currentTab === 'attendees' && <AttendeesTab ev={ev} />}
-      {currentTab === 'tasks'     && <TasksTab ev={ev} />}
-      {currentTab === 'approvals' && <ApprovalsTab ev={ev} />}
-      {currentTab === 'emails'    && <EmailsTab ev={ev} />}
-      {currentTab === 'venue'     && <VenueStaffTab ev={ev} />}
-      {currentTab === 'dayof'     && <DayOfTab ev={ev} />}
+      {currentTab === 'attendees'   && <AttendeesTab ev={ev} />}
+      {currentTab === 'acquisition' && <AcquisitionScheduleTab ev={ev} />}
+      {currentTab === 'tasks'       && <TasksTab ev={ev} />}
+      {currentTab === 'approvals'   && <ApprovalsTab ev={ev} />}
+      {currentTab === 'emails'      && <EmailsTab ev={ev} />}
+      {currentTab === 'venue'       && <VenueStaffTab ev={ev} />}
+      {currentTab === 'dayof'       && <DayOfTab ev={ev} />}
     </div>
   );
 }

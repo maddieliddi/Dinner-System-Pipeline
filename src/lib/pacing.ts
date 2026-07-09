@@ -8,6 +8,20 @@ export const EVENT_TYPE_CONFIG: Record<EventType, { label: string; color: string
   forum:      { label: 'Forum',               color: '#2E7D4F', defaultTarget: 65 },
 };
 
+// Independent 6-week audience-acquisition checkpoint schedule. Separate from
+// DEFAULT_CURVE below (which drives the existing Pacing panel/zones) so this
+// doesn't change any existing pacing behavior.
+export interface AcquisitionCheckpoint { week: number; daysBefore: number; pct: number }
+export const ACQUISITION_SCHEDULE: AcquisitionCheckpoint[] = [
+  { week: 6, daysBefore: 42, pct: 10 },
+  { week: 5, daysBefore: 35, pct: 25 },
+  { week: 4, daysBefore: 28, pct: 40 },
+  { week: 3, daysBefore: 21, pct: 60 },
+  { week: 2, daysBefore: 14, pct: 80 },
+  { week: 1, daysBefore: 7,  pct: 95 },
+  { week: 0, daysBefore: 0,  pct: 100 },
+];
+
 export const DEFAULT_CURVE: CurvePoint[] = [
   { daysBefore: 21, pct: 10 },
   { daysBefore: 14, pct: 35 },

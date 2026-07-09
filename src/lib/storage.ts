@@ -161,6 +161,7 @@ export function seedLocalStorage(): { events: FullEvent[]; settings: Settings } 
     return {
       id, name: seed.name, type: seed.type, date: eventDate,
       location: seed.location, target_override: null, confirmed_override: null,
+      milestones: {} as FullEvent['milestones'],
       created_at: new Date().toISOString(),
       attendees, tasks, approvals, emails, venue, staff,
     };
